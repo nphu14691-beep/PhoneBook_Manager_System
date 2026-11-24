@@ -58,7 +58,7 @@ class DuplicatePair {
     }
 }
 
-// ==================== 2. LƯU TRỮ DỮ LIỆU VĨNH VIỄN (KHÔNG LỖI DRIVER) ====================
+// ==================== 2. PERSISTENT DATA STORAGE ====================
 class LocalStorage {
     private static final String FILE_DB = System.getProperty("user.home") + "/smart_phonebook_data.dat";
     public static Map<String, String> users = new LinkedHashMap<>();
@@ -89,7 +89,7 @@ class LocalStorage {
         }
     }
 }
-// ==================== 3. TRUY XUẤT DỮ LIỆU (DAO) ====================
+// ==================== 3. DATA ACCESS OBJECT (DAO) ====================
 class ContactDAO {
     public String registerUserWithDetail(String username, String password) {
         if (LocalStorage.users.containsKey(username)) {
@@ -157,7 +157,7 @@ class ContactDAO {
     }
 }
 
-// ==================== 4. XỬ LÝ NGHIỆP VỤ (SERVICE) ====================
+// ==================== 4. BUSINESS LOGIC  ====================
 class ContactService {
     private final ContactDAO dao = new ContactDAO();
     private int currentUserId = -1;
@@ -245,7 +245,7 @@ class ContactService {
 
     public ContactDAO getDao() { return dao; }
 }
-// ==================== 5. CONTROLLER ĐIỀU PHỐI GIAO DIỆN ====================
+// ==================== 5. GRAPHICAL USER INTERFACE (GUI) ====================
 class PhonebookController {
     private static final ContactService service = new ContactService();
     public static String currentGroupFilter = "All contacts";
